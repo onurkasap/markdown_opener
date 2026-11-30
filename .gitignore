@@ -1,0 +1,9 @@
+# Derleme çıktısı
+/Belge Okuyucu/
+
+# Geçici dosyalar
+*.kaydediliyor
+__pycache__/
+*.pyc
+Thumbs.db
+.vs/

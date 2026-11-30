@@ -43,8 +43,8 @@ Visual Studio, .NET SDK, Node.js veya Python **gerekmez**.
 
 1. Depoyu indirin: **Code → Download ZIP** ile indirip zip'ten çıkarın veya:
    ```powershell
-   git clone https://github.com/<kullanici-adi>/<depo-adi>.git
-   cd <depo-adi>
+   git clone https://github.com/onurkasap/markdown_opener.git
+   cd markdown_opener
    ```
 2. Klasörde PowerShell açıp kurulum betiğini çalıştırın:
    ```powershell

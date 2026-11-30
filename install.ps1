@@ -25,8 +25,15 @@ if (-not $wv) {
   Write-Warning 'Microsoft Edge WebView2 Runtime bulunamadı. https://developer.microsoft.com/microsoft-edge/webview2 adresinden kurun.'
 }
 
-if (-not $NoBuild -or -not (Test-Path (Join-Path $build 'BelgeOkuyucu.exe'))) {
-  & (Join-Path $PSScriptRoot 'build.ps1')
+# Kaynak koddan kuruluyorsa derle; hazır sürüm (Releases zip'i) ise derleme yok
+$buildScript = Join-Path $PSScriptRoot 'build.ps1'
+$hasExe = Test-Path (Join-Path $build 'BelgeOkuyucu.exe')
+if ((Test-Path $buildScript) -and (-not $NoBuild -or -not $hasExe)) {
+  & $buildScript
+} elseif (-not $hasExe) {
+  throw "Derlenmiş uygulama bulunamadı: $build"
+} else {
+  Get-ChildItem $build -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
 }
 
 $running = Get-Process BelgeOkuyucu -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }

@@ -41,6 +41,21 @@ Visual Studio, .NET SDK, Node.js veya Python **gerekmez**.
 
 ## Kurulum
 
+### Hazır sürüm (önerilen)
+
+1. [Releases](https://github.com/onurkasap/markdown_opener/releases/latest) sayfasından
+   `BelgeOkuyucu-v…-win-x64.zip` dosyasını indirip bir klasöre çıkarın.
+2. Kurmadan kullanmak için `Belge Okuyucu\BelgeOkuyucu.exe` dosyasını çalıştırın.
+3. Başlat menüsü kısayolu ve **Birlikte aç** kaydı için klasörde PowerShell açıp şunu çalıştırın:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+> Uygulama imzasız olduğu için Windows SmartScreen ilk açılışta uyarı gösterebilir:
+> **Ek bilgi → Yine de çalıştır**.
+
+### Kaynak koddan
+
 1. Depoyu indirin: **Code → Download ZIP** ile indirip zip'ten çıkarın veya:
    ```powershell
    git clone https://github.com/onurkasap/markdown_opener.git
